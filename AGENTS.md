@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Colours and fonts are tokens in `src/styles.css`; components use the token classes, never raw colour values. Why: one place to restyle the whole magazine look.
+- Shared header and footer live in `src/routes/__root.tsx` around `<Outlet />`. Why: every page keeps the same frame.
+- Meeting data and date helpers live in `src/lib/meetings.ts`, and pages read meetings only through it. Why: the sample list can move to stored data without touching the pages.
+- Generated photos are CDN assets referenced through `src/assets/*.asset.json`. Why: keeps image files out of the repo.
